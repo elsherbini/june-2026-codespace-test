@@ -1,0 +1,70 @@
+---
+title: "My First QMD — Histograms & Heatmaps"
+author: "Workshop Participant"
+format: html
+editor: visual
+---
+
+## Hello World! 👋
+
+Welcome to my first Quarto document. Below are two plots made with the
+**tidyverse** (a collection of R packages for data science).
+
+## Histogram of Random Data
+
+A histogram shows how often different values show up in a dataset. Here we
+generate 500 random numbers (normal distribution, mean = 0, sd = 1) and
+plot them.
+
+```{r}
+#| message: false
+library(tidyverse)
+
+# Make 500 random numbers
+random_numbers <- tibble(value = rnorm(500))
+
+# Histogram
+ggplot(random_numbers, aes(x = value)) +
+  geom_histogram(
+    binwidth = 0.3,
+    fill   = "steelblue",
+    color  = "white"
+  ) +
+  labs(
+    title = "Histogram of 500 Random Normal Values",
+    x     = "Value",
+    y     = "Count"
+  ) +
+  theme_minimal()
+```
+
+## Random Heatmap
+
+A heatmap uses colour to show values across two dimensions. Here we create a
+grid of random numbers — rows and columns are just categories, and the colour
+shows the value.
+
+```{r}
+# Make a 10 × 6 grid of random values
+set.seed(42)  # so we all get the same "random" picture
+
+heatmap_data <- expand_grid(row = 1:10, col = 1:6) |>
+  mutate(value = runif(n(), min = 0, max = 100))
+
+# Heatmap
+ggplot(heatmap_data, aes(x = col, y = row, fill = value)) +
+  geom_tile(color = "white", linewidth = 1) +
+  scale_fill_gradient(low = "white", high = "darkred") +
+  labs(
+    title = "Random Heatmap",
+    x     = "Column",
+    y     = "Row",
+    fill  = "Value"
+  ) +
+  theme_minimal() +
+  coord_fixed()
+```
+
+---
+
+*Rendered with Quarto + the tidyverse.*
